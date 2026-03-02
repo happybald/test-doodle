@@ -101,9 +101,9 @@ ollama serve
 ollama pull llama3.1:8b
 ```
 
-### 4. Put the dataset in place
+### 4. Dataset
 
-Place `support_tickets.json` in the project root (next to `pyproject.toml`).
+Drop `support_tickets.json` into the project root (same folder as `pyproject.toml`).
 
 ### 5. Ingest
 
@@ -113,7 +113,7 @@ python scripts/ingest.py
 
 Runs the ETL, builds the feature store, embeds ~93k tickets into ChromaDB,
 builds the knowledge graph, and fits the anomaly detector baseline.
-Takes about 5–10 minutes on GPU (embedding is the bottleneck).
+Takes about 5–10 minutes on GPU (embedding is the bottleneck). Safe to re-run — ChromaDB upserts are idempotent.
 
 ### 6. Train
 
