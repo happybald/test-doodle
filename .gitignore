@@ -14,7 +14,7 @@ data/processed/
 data/features/
 
 # ML artifacts (generated — reproduce with scripts)
-models/
+/models/
 chroma_db/
 mlruns/
 catboost_info/
