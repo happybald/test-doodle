@@ -1,0 +1,36 @@
+# Environment
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Dataset (large — distribute separately)
+support_tickets.json
+data/raw/
+data/processed/
+data/features/
+
+# ML artifacts (generated — reproduce with scripts)
+models/
+chroma_db/
+mlruns/
+catboost_info/
+
+# File types
+*.parquet
+*.pkl
+*.h5
+*.keras
+*.mlflow
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+.claude/

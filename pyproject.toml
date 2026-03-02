@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doodle-support-ai"
+version = "1.0.0"
+description = "Intelligent Product Support System"
+requires-python = ">=3.11"
+
+dependencies = [
+    # API
+    "fastapi==0.133.1",
+    "uvicorn[standard]==0.41.0",
+    "python-multipart==0.0.22",
+    "httpx==0.28.1",
+
+    # Data & ML core
+    "numpy==2.4.2",
+    "pandas>=2.2.0,<3",       # MLflow requires pandas < 3
+    "polars==1.38.1",
+    "scikit-learn==1.8.0",
+    "scipy>=1.15.0",           # scipy.sparse used in feature store
+    "imbalanced-learn>=0.13.0",
+
+    # Classical ML
+    "xgboost==3.2.0",
+    "catboost==1.2.10",
+
+    # Deep Learning
+    # NOTE: installs CPU-only torch by default.
+    # For GPU (CUDA 12.x) run after install:
+    #   uv pip install torch --index-url https://download.pytorch.org/whl/cu128 --reinstall
+    "torch>=2.4.0",
+
+    # RAG & Embeddings
+    "sentence-transformers==5.2.3",
+    "chromadb==1.5.1",
+    "rank-bm25>=0.2.2",
+    "ollama==0.6.1",
+
+    # Graph
+    "networkx==3.6.1",
+
+    # Experiment tracking
+    "mlflow==3.10.0",
+
+    # Config & utils
+    "pydantic==2.12.5",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.2",
+    "rich>=13.9.0",
+    "tqdm>=4.67.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.2",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
